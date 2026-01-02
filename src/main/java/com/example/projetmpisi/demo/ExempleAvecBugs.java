@@ -13,7 +13,7 @@ public class ExempleAvecBugs {
         return prenom.toUpperCase() + " " + nom.toUpperCase();
     }
 
-    // BUG 2: Division par zéro potentielle
+    // BUG 2: Division par zéro potentielle 2
     public int diviser(int a, int b) {
         // SonarCloud détectera: Division by zero possible
         return a / b;
