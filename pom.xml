@@ -277,6 +277,13 @@
                 </configuration>
             </plugin>
 
+            <!-- Plugin SonarQube pour l'analyse de code -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>3.10.0.2594</version>
+            </plugin>
+
         </plugins>
     </build>
 

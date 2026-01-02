@@ -62,4 +62,28 @@ class UserServiceTest {
         assertFalse(result.isPresent());
     }
 
+    @Test
+    void testUpdateUser_Success() {
+        User user = new User(1, "Updated", "updated@example.com");
+        when(userRepository.existsById(1)).thenReturn(true);
+        when(userRepository.save(user)).thenReturn(user);
+
+        User result = userService.updateUser(1, user);
+
+        assertNotNull(result);
+        assertEquals("Updated", result.getUsername());
+        verify(userRepository, times(1)).save(user);
+    }
+
+    @Test
+    void testUpdateUser_NotFound() {
+        User user = new User(99, "Unknown", "unknown@example.com");
+        when(userRepository.existsById(99)).thenReturn(false);
+
+        User result = userService.updateUser(99, user);
+
+        assertNull(result);
+        verify(userRepository, never()).save(user);
+    }
+
 }
